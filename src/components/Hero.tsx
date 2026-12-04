@@ -134,17 +134,27 @@ export default function Hero() {
                             </div>
                         </div>
 
-                        <div className="flex flex-col sm:flex-row items-start gap-4 mb-6 md:mb-8">
-                            <Button asChild className="w-full sm:w-48 px-6 py-3 h-auto rounded-none border-2 border-[#13284b] bg-[#13284b] text-white hover:bg-[#1d3a6b] hover:border-[#1d3a6b]">
-                                <a href="https://stemxplore2027.stemonsters.com/">
-                                    Register for 2027
-                                </a>
-                            </Button>
-                            <Button asChild className="w-full sm:w-48 bg-muted text-muted-foreground px-6 py-3 h-auto rounded-none border-2 border-border cursor-default pointer-events-none opacity-70">
-                                <span>
-                                    2026 edition closed
+                        <div className="flex flex-col items-start gap-3 mb-6 md:mb-8">
+                            <a
+                                href="https://stemxplore2027.stemonsters.com/"
+                                className="group w-full sm:w-auto inline-flex items-center justify-between gap-6 bg-[#13284b] text-white px-6 py-4 md:px-8 md:py-5 shadow-lg hover:bg-[#1d3a6b] transition-colors"
+                            >
+                                <span className="flex flex-col text-left">
+                                    <span className="flex items-center gap-2 text-[11px] md:text-xs font-bold uppercase tracking-[0.15em] text-[#e8b931]">
+                                        <span className="rounded bg-[#e8b931] text-[#13284b] px-1.5 py-0.5">New</span>
+                                        20–21 March 2027 · IISc Bengaluru
+                                    </span>
+                                    <span className="mt-1.5 text-xl md:text-2xl font-bold leading-tight">
+                                        Register for STEMXplore 2027
+                                    </span>
                                 </span>
-                            </Button>
+                                <span className="shrink-0 flex items-center justify-center w-10 h-10 md:w-12 md:h-12 rounded-full bg-[#e8b931] text-[#13284b] group-hover:translate-x-1 transition-transform">
+                                    <ArrowRight className="w-5 h-5 md:w-6 md:h-6" />
+                                </span>
+                            </a>
+                            <span className="text-sm text-muted-foreground">
+                                The 2026 edition has concluded.
+                            </span>
                         </div>
 
                         <div className="flex flex-col sm:flex-row items-start gap-8 border-t border-border pt-6">
