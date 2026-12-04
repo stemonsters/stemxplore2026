@@ -7,36 +7,26 @@ import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "framer-motion";
 import Image from "next/image";
-import NotificationMarquee from "./NotificationMarquee";
+import Banner2027 from "./Banner2027";
 
 export default function Header() {
     const [isScrolled, setIsScrolled] = useState(false);
     const [showNavLogo, setShowNavLogo] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-    const [showMarquee, setShowMarquee] = useState(true);
     const pathname = usePathname();
     const { scrollY } = useScroll();
     const lastScrollY = useRef(0);
 
     useMotionValueEvent(scrollY, "change", (latest) => {
-        const diff = latest - lastScrollY.current;
-        const isScrollingDown = diff > 0;
-        const isScrollingUp = diff < 0;
 
         if (latest < 10) {
             // Always show at top
-            setShowMarquee(true);
             setIsScrolled(false);
             setShowNavLogo(false);
         } else {
             setIsScrolled(true);
             setShowNavLogo(latest > 200);
 
-            if (isScrollingDown && latest > 50) {
-                setShowMarquee(false);
-            } else if (isScrollingUp) {
-                setShowMarquee(true);
-            }
         }
         lastScrollY.current = latest;
     });
@@ -55,19 +45,7 @@ export default function Header() {
                 : "bg-transparent border-transparent"
                 }`}
         >
-            <AnimatePresence>
-                {showMarquee && (
-                    <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.3, ease: "easeInOut" }}
-                        className="overflow-hidden"
-                    >
-                        <NotificationMarquee />
-                    </motion.div>
-                )}
-            </AnimatePresence>
+            <Banner2027 />
 
             <div className="w-full lg:max-w-[80vw] mx-auto px-4 h-16 flex items-center justify-between">
                 {/* Logo - always visible on other pages, reveals on scroll on homepage */}
