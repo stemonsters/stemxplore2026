@@ -135,15 +135,15 @@ export default function Hero() {
                         </div>
 
                         <div className="flex flex-col sm:flex-row items-start gap-4 mb-6 md:mb-8">
+                            <Button asChild className="w-full sm:w-48 px-6 py-3 h-auto rounded-none border-2 border-[#13284b] bg-[#13284b] text-white hover:bg-[#1d3a6b] hover:border-[#1d3a6b]">
+                                <a href="https://stemxplore2027.stemonsters.com/">
+                                    Register for 2027
+                                </a>
+                            </Button>
                             <Button asChild className="w-full sm:w-48 bg-muted text-muted-foreground px-6 py-3 h-auto rounded-none border-2 border-border cursor-default pointer-events-none opacity-70">
                                 <span>
-                                    Registration Closed
+                                    2026 edition closed
                                 </span>
-                            </Button>
-                            <Button asChild variant="outline" className="w-full sm:w-48 px-6 py-3 h-auto rounded-none border-2 border-muted-foreground/20 hover:border-primary hover:text-primary hover:bg-primary/5">
-                                <a href="#events">
-                                    Webinar Registration
-                                </a>
                             </Button>
                         </div>
 
